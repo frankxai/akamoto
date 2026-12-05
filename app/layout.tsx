@@ -95,6 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               .
             </p>
           </div>
+          <p><Link href="/privacy">Privacy</Link> · <a href="mailto:frank@frankx.ai?subject=Akamoto%20support">Support</a></p>
         </footer>
         <Analytics />
         <SpeedInsights />
