@@ -46,7 +46,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={baskervville.variable}>
       <body>
-        <a
+        {/* Agent-facing discovery links, rendered from ax/site.json. */}
+        <link rel="alternate" type="text/plain" href="https://akamoto.io/llms.txt" title="llms.txt" />
+        <link rel="ai-catalog" href="https://akamoto.io/.well-known/ai-catalog.json" />        <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-[max(1rem,env(safe-area-inset-top))] focus:z-50 focus:bg-ink focus:px-3 focus:py-2"
         >

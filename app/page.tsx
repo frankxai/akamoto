@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { prophecies } from '@/content/prophecies'
 import { Register } from '@/components/Register'
+import { AxAnswerBlock } from '@/components/ax/AxAnswerBlock'
 
 export const metadata: Metadata = {
   title: 'Akamoto — The forgotten Prophecies of Darkness and Light',
@@ -75,6 +76,12 @@ export default function Home() {
 
       <div className="hairline" aria-hidden="true" />
 
+      {/* Plain-language facts for agents, rendered from ax/site.json. */}
+      <section className="py-12" aria-label="Plain-language summary">
+        <div className="measure text-[1rem] leading-7" style={{ color: 'var(--paper-dim)' }}>
+          <AxAnswerBlock jsonLd={false} />
+        </div>
+      </section>
       <section id="prophecies" className="py-20" aria-labelledby="prophecies-title">
         <h2 id="prophecies-title" className="smallcaps">
           The three that remain
