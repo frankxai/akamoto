@@ -1,0 +1,62 @@
+{
+  "id": "akamoto",
+  "canonical": "https://akamoto.io",
+  "name": "Akamoto",
+  "brand": "Arcanea",
+  "category": "fiction",
+  "status": "live",
+  "oneLiner": "Three prophecies struck from the teaching, readable in full: a work of fiction set in the world of Arcanea.",
+  "audience": "readers of literary fantasy and followers of the Arcanea canon",
+  "entity": {
+    "legalName": "Starlight Intelligence Systems",
+    "founder": "Frank Riemer",
+    "location": "Amsterdam, NL",
+    "email": "frank@frankx.ai",
+    "sameAs": [
+      "https://github.com/frankxai",
+      "https://www.linkedin.com/in/frankxai"
+    ]
+  },
+  "pricing": {
+    "model": "none",
+    "note": "Fiction published free to read; the Register of Readers is a mailing list, not a purchase."
+  },
+  "answer": {
+    "what": "Akamoto is a work of fiction in the world of Arcanea: three prophecies struck from the teaching, readable in full on the site. The Register of Readers is an email list for new chapters, not a purchase.",
+    "who": "Readers of literary fantasy and anyone following the Arcanea canon.",
+    "notFor": "Anyone looking for a paid edition or a game.",
+    "start": [
+      "Read from the first prophecy.",
+      "Join the Register of Readers for new chapters."
+    ],
+    "limits": [
+      "Free to read.",
+      "Nothing is sold."
+    ],
+    "setupTime": "Readable in one sitting.",
+    "requirements": [
+      "A browser"
+    ]
+  },
+  "surfaces": {},
+  "agent": {
+    "mcp": null,
+    "cli": null,
+    "openapi": null,
+    "auth": "unsupported"
+  },
+  "links": [
+    {
+      "href": "/",
+      "title": "The prophecies",
+      "description": "Read all three in full.",
+      "group": "Read"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Akamoto?",
+      "a": "A work of fiction in the world of Arcanea: three prophecies struck from the teaching, readable in full on the site at no cost."
+    }
+  ]
+}
