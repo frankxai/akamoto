@@ -1,0 +1,42 @@
+{
+  "schema": "https://agentready.org/spec/ai-catalog/v1",
+  "name": "Akamoto",
+  "canonical": "https://akamoto.io",
+  "description": "Three prophecies struck from the teaching, readable in full: a work of fiction set in the world of Arcanea.",
+  "owner": "Starlight Intelligence Systems",
+  "resources": [
+    {
+      "type": "text/html",
+      "rel": "homepage",
+      "href": "https://akamoto.io/",
+      "title": "Akamoto",
+      "description": "Three prophecies struck from the teaching, readable in full: a work of fiction set in the world of Arcanea."
+    },
+    {
+      "type": "text/plain",
+      "rel": "llms-txt",
+      "href": "https://akamoto.io/llms.txt",
+      "title": "Akamoto llms.txt",
+      "description": "Curated index of the pages an agent should read."
+    },
+    {
+      "type": "application/json",
+      "rel": "structured-data",
+      "href": "https://akamoto.io/",
+      "title": "schema.org JSON-LD",
+      "description": "Organization, WebSite, Product/Offer and FAQ nodes embedded in the homepage."
+    },
+    {
+      "type": "application/xml",
+      "rel": "sitemap",
+      "href": "https://akamoto.io/sitemap.xml",
+      "title": "Sitemap",
+      "description": "Every published page."
+    }
+  ],
+  "policies": {
+    "robots": "https://akamoto.io/robots.txt",
+    "training": "allow",
+    "contact": "frank@frankx.ai"
+  }
+}

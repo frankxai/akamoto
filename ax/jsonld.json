@@ -1,0 +1,65 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://akamoto.io/#organization",
+      "name": "Starlight Intelligence Systems",
+      "alternateName": "Akamoto",
+      "url": "https://akamoto.io",
+      "description": "Three prophecies struck from the teaching, readable in full: a work of fiction set in the world of Arcanea.",
+      "founder": {
+        "@type": "Person",
+        "name": "Frank Riemer"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Amsterdam, NL"
+      },
+      "email": "frank@frankx.ai",
+      "sameAs": [
+        "https://github.com/frankxai",
+        "https://www.linkedin.com/in/frankxai"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://akamoto.io/#website",
+      "url": "https://akamoto.io",
+      "name": "Akamoto",
+      "description": "Three prophecies struck from the teaching, readable in full: a work of fiction set in the world of Arcanea.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://akamoto.io/#organization"
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://akamoto.io/#product",
+      "name": "Akamoto",
+      "description": "Akamoto is a work of fiction in the world of Arcanea: three prophecies struck from the teaching, readable in full on the site. The Register of Readers is an email list for new chapters, not a purchase.",
+      "applicationCategory": "fiction",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Readers of literary fantasy and anyone following the Arcanea canon."
+      },
+      "brand": {
+        "@id": "https://akamoto.io/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://akamoto.io/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Akamoto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A work of fiction in the world of Arcanea: three prophecies struck from the teaching, readable in full on the site at no cost."
+          }
+        }
+      ]
+    }
+  ]
+}
