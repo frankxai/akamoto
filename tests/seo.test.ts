@@ -28,7 +28,8 @@ test('SEO metadata and discoverability files', async (t) => {
     const prophecyContent = fs.readFileSync(path.join(process.cwd(), 'app/prophecies/[slug]/page.tsx'), 'utf8')
     assert(prophecyContent.includes(`alternates: { canonical: url }`), 'Prophecy page missing canonical')
     assert(prophecyContent.includes(`openGraph: { title`), 'Prophecy page missing openGraph title')
-    assert(prophecyContent.includes(`'@type': 'WebPage'`), 'Prophecy page missing WebPage JSON-LD')
+    assert(prophecyContent.includes(`'@type': 'Chapter'`), 'Prophecy page missing Chapter JSON-LD')
+    assert(prophecyContent.includes(`isPartOf:`), 'Prophecy page missing Book isPartOf JSON-LD')
   })
 
   await t.test('sitemap includes all valid routes', () => {
