@@ -1,0 +1,26 @@
+{
+  "schema": "agent.discovery.v1",
+  "name": "Akamoto",
+  "url": "https://akamoto.io",
+  "description": "Three prophecies struck from the teaching, readable in full: a work of fiction set in the world of Arcanea.",
+  "owner": {
+    "name": "Starlight Intelligence Systems"
+  },
+  "discovery": {
+    "llmsTxt": "https://akamoto.io/llms.txt",
+    "aiCatalog": "https://akamoto.io/.well-known/ai-catalog.json",
+    "sitemap": "https://akamoto.io/sitemap.xml",
+    "robotsTxt": "https://akamoto.io/robots.txt"
+  },
+  "publicRoutes": [
+    "/",
+    "/prophecies/of-the-sealing",
+    "/prophecies/of-the-lamp-carried-backwards",
+    "/prophecies/of-what-the-dark-keeps"
+  ],
+  "interfaces": {
+    "mcp": null,
+    "openapi": null
+  },
+  "authority": "read-only"
+}

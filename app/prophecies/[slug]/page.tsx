@@ -35,10 +35,19 @@ export default async function ProphecyPage({ params }: Params) {
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
+    '@type': 'Chapter',
+    '@id': `${url}#chapter`,
     name: `${p.numeral}. ${p.title}`,
     description: p.verses[0],
     url,
+    position: index + 1,
+    inLanguage: 'en',
+    isPartOf: {
+      '@type': 'Book',
+      '@id': `${SITE}/#book`,
+      name: 'Akamoto',
+      url: SITE,
+    },
   }
 
   return (
