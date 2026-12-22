@@ -22,7 +22,8 @@ export async function GET(req: Request) {
   try {
     const { status, body } = await handleState(product())
     return Response.json(body, { status })
-  } catch {
+  } catch (error) {
+    console.error('[waitlist] state failed', error)
     return Response.json({ error: 'Register unavailable' }, { status: 503 })
   }
 }
