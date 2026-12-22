@@ -79,7 +79,7 @@ export default function Home() {
       {/* Plain-language facts for agents, rendered from ax/site.json. */}
       <section className="py-12" aria-label="Plain-language summary">
         <div className="measure text-[1rem] leading-7" style={{ color: 'var(--paper-dim)' }}>
-          <AxAnswerBlock jsonLd={false} />
+          <AxAnswerBlock className="facts" jsonLd={false} />
         </div>
       </section>
       <section id="prophecies" className="py-20" aria-labelledby="prophecies-title">
@@ -130,7 +130,7 @@ export default function Home() {
         </p>
         <p className="measure mt-5" style={{ color: 'var(--paper-dim)' }}>
           No date is set for the bound edition, and none will be announced until it is decided. No count is
-          shown until it is real. Join the list to hear first when the house opens.
+          shown until it is real.
         </p>
         <div className="mt-10 max-w-xl">
           <Register />
