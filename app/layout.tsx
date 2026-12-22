@@ -99,8 +99,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
           <p><Link href="/privacy">Privacy</Link> · <a href="mailto:frank@frankx.ai?subject=Akamoto%20support">Support</a></p>
         </footer>
-        <Analytics />
-        <SpeedInsights />
+        {/* Both only report on Vercel; the Cloudflare build leaves them out. */}
+        {process.env.STATIC_EXPORT === '1' ? null : (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   )

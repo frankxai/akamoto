@@ -2,6 +2,8 @@ node_modules/
 .next/
 out/
 .vercel/
+.wrangler/
+.api-parked/
 .env*
 !.env.example
 *.tsbuildinfo

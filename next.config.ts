@@ -1,6 +1,11 @@
 import type { NextConfig } from 'next'
 
+// Only scripts/build-cloudflare.mjs sets STATIC_EXPORT. Vercel never does. Types are
+// checked by `build:cloudflare` first, while the API route is still in place.
+const staticExport = process.env.STATIC_EXPORT === '1'
+
 const nextConfig: NextConfig = {
+  ...(staticExport ? { output: 'export' as const, typescript: { ignoreBuildErrors: true } } : {}),
   reactStrictMode: true,
   async headers() {
     return [
