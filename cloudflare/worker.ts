@@ -14,12 +14,12 @@ function waitlist(req: Request): Response | Promise<Response> {
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const { pathname, search } = new URL(req.url)
-    // Next sends the trailing-slash form to the plain path; 308 keeps the POST and its body.
-    const trailingSlash = pathname === '/api/waitlist/'
-    if (pathname !== '/api/waitlist' && !trailingSlash) return env.ASSETS.fetch(req)
-    const res = trailingSlash
-      ? new Response(null, { status: 308, headers: { Location: `/api/waitlist${search}` } })
-      : await waitlist(req)
+    if (pathname !== '/api/waitlist' && pathname !== '/api/waitlist/') return env.ASSETS.fetch(req)
+    // Next answers the trailing slash with a 308, which keeps the method and body of a sign-up.
+    const res =
+      pathname === '/api/waitlist/'
+        ? new Response(null, { status: 308, headers: { Location: `/api/waitlist${search}` } })
+        : await waitlist(req)
     // Cloudflare applies _headers to static files only, never to Worker responses.
     for (const { headers } of (await nextConfig.headers?.()) ?? []) {
       for (const { key, value } of headers) res.headers.set(key, value)
