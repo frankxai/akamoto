@@ -1,7 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { registerHooks } from 'node:module'
+import { createRequire, registerHooks } from 'node:module'
+import type { ReactNode } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import ts from 'typescript'
 import nextConfig from '../next.config.ts'
 
 test('cloudflare/_headers carries every header next.config.ts sets', async () => {
@@ -29,4 +32,27 @@ test('the Worker redirects /api/waitlist/ like Next, keeping method and query', 
   assert.equal(res.status, 308)
   assert.equal(res.headers.get('location'), '/api/waitlist?a=1')
   assert.equal(res.headers.get('x-content-type-options'), 'nosniff')
+})
+
+function renderPrivacy(staticExport: string) {
+  const require = createRequire(import.meta.url)
+  const source = fs.readFileSync(new URL('../app/privacy/page.tsx', import.meta.url), 'utf8')
+  const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX } })
+  const page: { default?: () => ReactNode } = {}
+  process.env.STATIC_EXPORT = staticExport
+  try {
+    new Function('require', 'exports', outputText)(require, page)
+    return renderToStaticMarkup(page.default!())
+  } finally {
+    delete process.env.STATIC_EXPORT
+  }
+}
+
+test('/privacy names the host of the build it is in', () => {
+  const cloudflare = renderPrivacy('1')
+  assert.match(cloudflare, /Cloudflare handles technical requests/)
+  assert.doesNotMatch(cloudflare, /Vercel|Analytics/)
+  const vercel = renderPrivacy('')
+  assert.match(vercel, /Vercel handles technical requests.*Vercel Web Analytics/)
+  assert.doesNotMatch(vercel, /Cloudflare/)
 })
