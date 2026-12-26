@@ -1,0 +1,19 @@
+{
+  // Cloudflare serves the static export in ./out; the Worker answers /api/waitlist.
+  // Workers Builds: build `pnpm run build:cloudflare`, deploy `npx wrangler@4 deploy`.
+  "name": "akamoto",
+  "main": "cloudflare/worker.ts",
+  // From 2026-08-04 this date turns on Node.js compatibility, which fills process.env
+  // with the Worker's variables and secrets. lib/demand-capture/store.ts reads them there.
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // Variables set in the dashboard survive a deploy.
+  "keep_vars": true,
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  }
+}
