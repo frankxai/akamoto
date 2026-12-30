@@ -51,8 +51,10 @@ function renderPrivacy(staticExport: string) {
 test('/privacy names the host of the build it is in', () => {
   const cloudflare = renderPrivacy('1')
   assert.match(cloudflare, /Cloudflare handles technical requests/)
-  assert.doesNotMatch(cloudflare, /Vercel|Analytics/)
+  assert.doesNotMatch(cloudflare, /Vercel/)
+  assert.match(cloudflare, /Cloudflare Web Analytics counts page visits/)
   const vercel = renderPrivacy('')
   assert.match(vercel, /Vercel handles technical requests.*Vercel Web Analytics/)
-  assert.doesNotMatch(vercel, /Cloudflare/)
+  assert.doesNotMatch(vercel, /Cloudflare handles technical requests/)
+  assert.match(vercel, /Cloudflare Web Analytics counts page visits/)
 })
