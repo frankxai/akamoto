@@ -4,7 +4,7 @@ import { PRODUCT_ID, product } from '@/components/Register'
 export const dynamic = 'force-dynamic'
 
 export async function POST(req: Request) {
-  const body = (await req.json().catch(() => ({}))) as Record<string, unknown>
+  const body = ((await req.json().catch(() => null)) ?? {}) as Record<string, unknown>
   if (body.productId !== PRODUCT_ID) return Response.json({ error: 'Unknown product' }, { status: 404 })
   try {
     const { status, body: out } = await handleJoin(product(), body, req)

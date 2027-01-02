@@ -9,5 +9,6 @@ pnpm install
 pnpm dev
 pnpm build
 pnpm type-check
+pnpm build:cloudflare   # static export in out/, served by wrangler.jsonc
 node --test
 ```

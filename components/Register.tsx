@@ -19,7 +19,7 @@ const copy: Partial<WaitlistCopy> = {
   waiting: '{count} names in the Register.',
   entered: 'You are entered. Number {n} in the Register.',
   enteredNoPosition: 'You are entered.',
-  seats: '{n} places remain. {benefit}',
+  seats: '{n} places remain.',
   intro: 'Three questions, none required. They decide what the house makes next, and what it asks for it.',
   roleLabel: 'You came as',
   pricePrompt: 'If the bound edition were in your hands, what would you set down for it?',

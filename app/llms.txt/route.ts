@@ -2,6 +2,8 @@ import { prophecies } from '@/content/prophecies'
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://akamoto.io'
 
+export const dynamic = 'force-static'
+
 export async function GET() {
   const lines = [
     '# Akamoto',

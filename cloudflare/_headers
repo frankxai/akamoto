@@ -1,0 +1,17 @@
+# Headers for the static files Cloudflare serves. Mirrors headers() in
+# next.config.ts, which Next ignores under output: export. tests/cloudflare.test.ts
+# fails if the two drift apart. Copied to out/_headers by scripts/build-cloudflare.mjs.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=63072000
+
+# Hashed build output never changes under the same URL.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Next writes this image without a file extension.
+/opengraph-image
+  Content-Type: image/png
